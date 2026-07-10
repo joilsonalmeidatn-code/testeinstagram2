@@ -1,0 +1,20 @@
+function abrirInstagram() {
+    // Tenta abrir o aplicativo Android
+    if (/Android/i.test(navigator.userAgent)) {
+        location.href =
+            "intent://www.instagram.com/technetfibra?igsh=MW15eHhjMWs5NXBiaw==" +
+            "#Intent;scheme=https;package=com.instagram.android;" +
+            "S.browser_fallback_url=" +
+            encodeURIComponent(instagramUrl) +
+            ";end";
+    } else {
+        location.href = instagramUrl;
+    }
+}
+
+window.onload = function () {
+    setTimeout(abrirInstagram, 100);
+};
+</script>
+
+</body>
